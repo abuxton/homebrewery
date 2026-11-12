@@ -4,14 +4,7 @@
 @import './animations.less';
 @import './colors.less';
 @import './tooltip.less';
-@font-face {
-	font-family : 'CodeLight';
-	src         : url('./CODE Light.otf') format('opentype');
-}
-@font-face {
-	font-family : 'CodeBold';
-	src         : url('./CODE Bold.otf') format('opentype');
-}
+@import './fonts/fonts.css';
 html,body, #reactRoot {
 	height      : 100vh;
 	min-height  : 100vh;
@@ -30,7 +23,6 @@ html,body, #reactRoot {
 	text-transform   : uppercase;
 	text-decoration  : none;
 	cursor           : pointer;
-	outline          : none;
 	background-color : @backgroundColor;
 	border           : none;
 	&:hover { background-color : darken(@backgroundColor, 5%); }
@@ -39,4 +31,11 @@ html,body, #reactRoot {
 		cursor           : not-allowed;
 		background-color : @silver !important;
 	}
+}
+.ellipsis() {
+	overflow      : hidden;
+	text-overflow : ellipsis;
+	word-break    : break-all;
+	white-space   : nowrap;
+	//remember, for ellipsis to work, an explicit width must be set
 }
